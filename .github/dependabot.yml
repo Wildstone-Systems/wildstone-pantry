@@ -9,6 +9,11 @@ updates:
   - package-ecosystem: npm
     directory: /frontend
     schedule: { interval: weekly }
+    groups:
+      # @mantine/core pins @mantine/hooks to its own exact version, so bumping
+      # either alone fails `npm ci` with ERESOLVE.
+      mantine:
+        patterns: ["@mantine/*"]
   - package-ecosystem: cargo
     directory: /launcher/src-tauri
     schedule: { interval: weekly }
