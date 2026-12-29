@@ -9,6 +9,11 @@ updates:
   - package-ecosystem: npm
     directory: /frontend
     schedule: { interval: weekly }
+    groups:
+      # @mantine/core pins an exact @mantine/hooks peer version, so bumping
+      # hooks on its own fails `npm ci`. Update the family in one PR.
+      mantine:
+        patterns: ["@mantine/*"]
   - package-ecosystem: cargo
     directory: /launcher/src-tauri
     schedule: { interval: weekly }
